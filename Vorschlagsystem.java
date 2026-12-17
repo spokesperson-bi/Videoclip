@@ -49,9 +49,9 @@ public class Vorschlagsystem
     }
     public void ergaenzeOnlineSitzung(List<Videoclip> pListe){
         pListe.toFirst();
-        List<Videoclip>
+        List<Videoclip> l1 = pListe;
         while(pListe.hasAccess()){
-            while(){
+            while(l1.hasAccess()){
                 
             }
         }
