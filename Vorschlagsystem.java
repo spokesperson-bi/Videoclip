@@ -51,9 +51,16 @@ public class Vorschlagsystem
         pListe.toFirst();
         List<Videoclip> l1 = pListe;
         while(pListe.hasAccess()){
+            l1.toFirst();
             while(l1.hasAccess()){
-                
+                if(l1.getContent().getID()==pListe.getContent().getID()){
+                    historie.addEdge(new Edge(historie.getVertex(l1.getContent().getID()),historie.getVertex(pListe.getContent().getID()),historie.getEdge(l1.getContent(),pListe.getContent()).getWeight()+1));
+                }else{
+                    historie.addEdge(new Edge(historie.getVertex(l1.getContent().getID()),historie.getVertex(pListe.getContent().getID()),1));
+                }
+                l1.next();
             }
+            pListe.next();
         }
     }
     public List<Videoclip> ermittle(Videoclip pVideoclip, int pWert){
